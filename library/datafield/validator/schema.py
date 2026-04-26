@@ -15,7 +15,7 @@ def validate(schema:dict) -> bool:
 	if schema["type"] == "comment":
 		return True
 
-	field_type= schema["type"]
+	field_type = schema["type"]
 	python_type = DATAFIELD_TYPE[field_type]
 	key_set = DATAFIELD_KEY[field_type]
 	constraint_set = DATAFIELD_CONSTRAINT_PER_TYPE.get(field_type,set())
@@ -60,6 +60,8 @@ def validate(schema:dict) -> bool:
 			for value in constraint["value"]:
 				if not isinstance(value,numbers.Number):
 					return False
+				if isinstance(value,complex):
+					return False
 			if constraint["value"][0] > constraint["value"][1]:
 				return False
 
@@ -67,6 +69,8 @@ def validate(schema:dict) -> bool:
 			if "value" not in constraint:
 				return False
 			if type(constraint["value"]) != list:
+				return False
+			if len(constraint["value"]) == 0:
 				return False
 			for value in constraint["value"]:
 				if not isinstance(value,python_type):

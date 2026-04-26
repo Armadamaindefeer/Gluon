@@ -2,3 +2,5 @@
 	- Concept of borrowing (moving temporary an object to another universe)
 	- Localisation datafield
 	- Concept of view (snapshot of another universe)
+- Might move json validation (model,config,datafield) to python lib json Schema
+	- need proper python package environement
