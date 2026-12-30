@@ -45,10 +45,9 @@ CONSTRAINT_SET = {
 }
 
 CONSTRAINT_RANGE = {
-	"range" : lambda value, a,b : value >= a and value <= b,
+	"range" : lambda value, a,b : bool(value >= a and value <= b),
 	"nrange" : lambda value, a,b : not (value >= a and value <= b)
 }
-
 DATAFIELD_CONSTRAINT_PER_TYPE = {
 	"int" : CONSTRAINT_BINARY.keys() | CONSTRAINT_RANGE.keys() | CONSTRAINT_SET.keys(),
 	"float" : CONSTRAINT_BINARY.keys() | CONSTRAINT_RANGE.keys() | CONSTRAINT_SET.keys(),
