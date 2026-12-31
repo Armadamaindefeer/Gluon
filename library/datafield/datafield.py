@@ -44,7 +44,7 @@ def validate_schema(schema:dict) -> bool:
 		if constraint["type"] in CONSTRAINT_BINARY:
 			if type(constraint["value"]) not in (int,float):
 				return False
-		if constraint["type"] in CONSTRAINT_RANGE:
+		if constraint["type"] in CONSTRAINT_RANGE | CONSTRAINT_SET:
 			if type(constraint["value"]) != list:
 				return False
 			if constraint["type"] == "range" and len(constraint["value"]) != 2:

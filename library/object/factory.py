@@ -6,10 +6,10 @@ def make_object(model:FilledModel) -> Generic:
 	__new = None
 
 	match(model.model.type_name):
-		case "Storage":
+		case Storage.type:
 			__new = Storage()
 
-		case "Basic":
+		case Generic.type:
 			__new = Generic()
 
 		case _:

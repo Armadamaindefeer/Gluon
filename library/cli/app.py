@@ -280,7 +280,7 @@ class App:
 				continue
 			filled.properties[property_name] = getProperty(property_name,property)
 
-		target = UUID_ROOT
+		target = self.current_object
 		text = f"Created new <{model.name}>"
 		if len(shell) > 1:
 			res, target = self.index(shell[1])

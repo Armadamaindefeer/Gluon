@@ -8,9 +8,10 @@ unitSystem = str
 UUID_ROOT = "0"
 
 class Generic:
+	type:str = "Generic"
 	def __init__(self) -> None:
 		self.uuid:Uuid = Uuid()
-		self.type:str = "Basic"
+		self.type:str = Generic.type
 		self.parent:Uuid = UUID_ROOT
 		self.properties:dict = dict()
 		self.count:float = 0
@@ -45,9 +46,10 @@ class Generic:
 		return __new
 
 class Storage(Generic):
+	type:str="Storage"
 	def __init__(self) -> None:
 		super().__init__()
-		self.type = "Storage"
+		self.type = Storage.type
 		self.childs:list[Uuid] = []
 
 	def isEmpty(self) -> bool:

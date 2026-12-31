@@ -3,11 +3,14 @@ from library.model import type as model_type
 from library.common import genUUID, Uuid, ERROR
 
 class Universe(object_type.Storage):
+	type="Universe"
 	def __init__(self) -> None:
 		super().__init__()
 		self.model = model_type.Universe()
 		self.uuid = object_type.UUID_ROOT
 		self.objects:dict[Uuid,object_type.Generic] = {self.uuid : self}
+		self.type = Universe.type
+		self.count = 1
 
 	def isEmpty(self) -> bool:
 		return False

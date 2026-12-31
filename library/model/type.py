@@ -4,7 +4,7 @@ class Model:
 		self.alias:list[str] = []
 		self.filepath:str = ""
 		self.isCategory:bool = False
-		self.type_name:str = "Basic"
+		self.type_name:str = ""
 		self.parent:list[str] = []
 		self.properties:dict = {}
 
@@ -20,7 +20,7 @@ class Universe(Model):
 		self.alias = ["Omega"]
 		self.filepath = ""
 		self.isCategory = False
-		self.type_name = "Storage"
+		self.type_name = ""
 		self.parent = []
 		self.properties = {}
 
@@ -31,7 +31,7 @@ class Faulty(Model):
 		self.alias = []
 		self.target_path = ""
 		self.isCategory = False
-		self.type_name = "Storage"
+		self.type_name = ""
 		self.parent = []
 		self.properties = {}
 		self.error = []

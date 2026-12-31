@@ -63,9 +63,9 @@ class Server:
 				continue
 			object_ = None
 			match object_dict["type"]:
-				case "Basic":
+				case object_type.Generic.type:
 					object_ = object_type.Generic()
-				case "Storage":
+				case object_type.Storage.type:
 					object_ = object_type.Storage()
 					object_.childs = object_dict["child"]
 				case _:
