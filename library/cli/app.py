@@ -276,6 +276,8 @@ class App:
 		filled.count = getCount()
 
 		for property_name,property in model.properties.items():
+			if property["type"] == "comment":
+				continue
 			filled.properties[property_name] = getProperty(property_name,property)
 
 		target = UUID_ROOT

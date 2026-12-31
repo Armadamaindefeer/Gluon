@@ -35,7 +35,7 @@ class Server:
 		# if not os.path.exists(path):
 		# 	return self.saveDatabase(path)
 		
-		self.saveDatabase(path)
+		# self.saveDatabase(path)
 
 		data = {}
 		with open(path,"rt",encoding="utf-8") as f:
