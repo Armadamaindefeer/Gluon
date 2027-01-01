@@ -19,17 +19,20 @@ import enum
 import typing
 import uuid
 import warnings
+from collections.abc import Callable
 
 Uuid = str
 
-def genUUID(existing:set):
+
+def genUUID(existing: set):
 	new_uuid = uuid.uuid4().hex
 	while new_uuid in existing:
 		new_uuid = uuid.uuid4().hex
-	return new_uuid	
+	return new_uuid
+
 
 @warnings.deprecated("Propably unused (replaced with the class Number)")
-def isInteger(value:int|float) -> bool:
+def isInteger(value: int | float) -> bool:
 	if type(value) == int:
 		return True
 	elif type(value) == float:
@@ -37,92 +40,125 @@ def isInteger(value:int|float) -> bool:
 	else:
 		return False
 
+
 ########################################################################################
 #
 # Logging
 #
 ########################################################################################
 
-SOURCE = "Gluon-Experimental"
-OLD_SOURCE:list[str] = []
+SOURCE = "UNDEF"
+OLD_SOURCE: list[str] = []
 
-def AcquireSource(temp:str):
+
+def AcquireSource(newSource: str):
 	global SOURCE
-	global OLD_SOURCE
-	OLD_SOURCE += [SOURCE]
-	SOURCE = temp
+	OLD_SOURCE.append(SOURCE)
+	SOURCE = newSource
+
 
 def ReleaseSource():
 	global SOURCE
-	global OLD_SOURCE
 	SOURCE = OLD_SOURCE.pop()
+
 
 def getSource() -> str:
 	return SOURCE
 
+
 def Source(source: str):
-	def __wrapper(func:typing.Callable):			
-		def __wrapped_wrapper(*args,**kwargs):
+	def __wrapper(func: typing.Callable):
+		def __wrapped_wrapper(*args, **kwargs):
 			AcquireSource(source)
-			temp =  func(*args,**kwargs)
+			temp = func(*args, **kwargs)
 			ReleaseSource()
 			return temp
+
 		return __wrapped_wrapper
+
 	return __wrapper
 
-def log(level,source,text):
+
+def log(level, source, text):
 	print(f"[{level}]({source}) : {text}")
 
-logger = {
-	"INFO" : lambda text:log("INFO",SOURCE,text),
-	"WARN" : lambda text:log("WARN",SOURCE,text),
-	"ERROR" : lambda text:log("ERROR",SOURCE,text),
-	"FATAL" : lambda text:log("FATAL",SOURCE,text),
-	"DEBUG" : lambda text:log("DEBUG",SOURCE,text),
 
+logger = {
+	"INFO": lambda text: log("INFO", SOURCE, text),
+	"WARN": lambda text: log("WARN", SOURCE, text),
+	"ERROR": lambda text: log("ERROR", SOURCE, text),
+	"FATAL": lambda text: log("FATAL", SOURCE, text),
+	"DEBUG": lambda text: log("DEBUG", SOURCE, text),
 }
+
 
 def info(text):
 	logger["INFO"](text)
 
+
 def warn(text):
 	logger["WARN"](text)
+
 
 def error(text):
 	logger["ERROR"](text)
 
+
 def fatal(text):
 	logger["FATAL"](text)
+
 
 def debug(text):
 	logger["DEBUG"](text)
 
-def setLogger(logger:typing.Callable):
+
+# def setLogger(
+# 	info: None | Callable = None,
+# 	warn: None | Callable = None,
+# 	error: None | Callable = None,
+# 	fatal: None | Callable = None,
+# 	debug: None | Callable = None,
+# ):
+# 	if info is not None:
+# 		logger["INFO"] = info
+# 	if warn is not None
+
+
+def setLogger(logger: Callable):
 	global log
 	log = logger
+
 
 def setLoggerInfo(infoLogger):
 	logger["INFO"] = infoLogger
 
+
 def setLoggerWarn(warnLogger):
 	logger["WARN"] = warnLogger
+
 
 def setLoggerError(errorLogger):
 	logger["ERROR"] = errorLogger
 
+
 def setLoggerFatal(fatalLogger):
 	logger["FATAL"] = fatalLogger
+
 
 def setLoggerDebug(debugLogger):
 	logger["DEBUG"] = debugLogger
 
+
 def CtrlInfo():
 	info("Press CTRL + C to cancel")
 
+
 LEGAL_COMMAND_AVAILABLE = False
+
+
 def legalInfo():
 	print("Gluon  Copyright (C) 2022-2026  Simon Alligand | Arma_mainfeer")
-	print("This program comes with ABSOLUTELY NO WARRANTY",end="")
+	print("This program comes with ABSOLUTELY NO WARRANTY", end="")
 	if LEGAL_COMMAND_AVAILABLE:
 		print(";for details type `show w'.")
 	else:
@@ -138,31 +174,33 @@ def legalInfo():
 #
 ########################################################################################
 
+
 @warnings.deprecated("Will be removed")
 @Source("JSON_DECODER")
-def jsonErrorSystem(errorMsg,path):
+def jsonErrorSystem(errorMsg, path):
 	error(f"in ({path}) at [{errorMsg.lineno},{errorMsg.colno}] : {errorMsg.msg}")
 
+
 class ERROR(enum.IntEnum):
-	MODIFIYING_UNIVERSE		= enum.auto()
-	CREATING_UNIVERSE		= enum.auto()
-	HAS_PARENT				= enum.auto()
-	ALREADY_STORED			= enum.auto()
-	NOT_STORED				= enum.auto()
-	NOT_A_STORAGE			= enum.auto()
-	NOT_EMPTY				= enum.auto()
-	STACKED_STORAGE			= enum.auto()
-	SAME_OBJECT				= enum.auto()
-	UNEXPECTED				= enum.auto()
-	DOES_NOT_EXIST			= enum.auto()
-	JSON_DECODER_ERROR		= enum.auto()
-	VERSION_OUTDATED		= enum.auto()
-	UNKNOWN_VERSION			= enum.auto()
-	MALFORMED_PARENT		= enum.auto()
-	MALFORMED_TYPE			= enum.auto()
-	MALFORMED_PROPERTY		= enum.auto()
-	MALFORMED_ALIAS			= enum.auto()
-	MALFORMED_ISCATEGORY	= enum.auto()
-	MALFORMED_DATABASE		= enum.auto()
-	UNEXISTANT_FILE			= enum.auto()
-	OVERCONSUMPTION			= enum.auto()
+	MODIFIYING_UNIVERSE = enum.auto()
+	CREATING_UNIVERSE = enum.auto()
+	HAS_PARENT = enum.auto()
+	ALREADY_STORED = enum.auto()
+	NOT_STORED = enum.auto()
+	NOT_A_STORAGE = enum.auto()
+	NOT_EMPTY = enum.auto()
+	STACKED_STORAGE = enum.auto()
+	SAME_OBJECT = enum.auto()
+	UNEXPECTED = enum.auto()
+	DOES_NOT_EXIST = enum.auto()
+	JSON_DECODER_ERROR = enum.auto()
+	VERSION_OUTDATED = enum.auto()
+	UNKNOWN_VERSION = enum.auto()
+	MALFORMED_PARENT = enum.auto()
+	MALFORMED_TYPE = enum.auto()
+	MALFORMED_PROPERTY = enum.auto()
+	MALFORMED_ALIAS = enum.auto()
+	MALFORMED_ISCATEGORY = enum.auto()
+	MALFORMED_DATABASE = enum.auto()
+	UNEXISTANT_FILE = enum.auto()
+	OVERCONSUMPTION = enum.auto()

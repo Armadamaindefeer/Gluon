@@ -7,8 +7,7 @@ def main() -> None:
 	#cutils.toggleInternalDebug()
 	app = App()
 
-	running = True
-	while running:
+	while True:
 		try :
 			app.CmdHandler.handle_input()
 		except KeyboardInterrupt:
