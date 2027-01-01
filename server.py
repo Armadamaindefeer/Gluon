@@ -16,6 +16,7 @@ from library.version import Version
 app = Flask("GluonServer")
 
 server = DatabaseManager()
+
 server.start()
 
 

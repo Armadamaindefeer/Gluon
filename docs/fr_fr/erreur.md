@@ -11,7 +11,7 @@
 
 # Erreur serveur
 
-|N° |
+|N° | Nom						| Description											|
 |---|-----------------------|----------------------------------------------------------|
 |1	|MODIFIYING_UNIVERSE	| Une operation modifierait l'univers
 |2	|CREATING_UNIVERSE		| Il ne peut y avoir qu'un seul univers

@@ -4,6 +4,9 @@ from library.common import SOURCE
 
 
 def main() -> None:	
+	"""
+	test
+	"""
 	#cutils.toggleInternalDebug()
 	app = App()
 
@@ -11,7 +14,7 @@ def main() -> None:
 		try :
 			app.CmdHandler.handle_input()
 		except KeyboardInterrupt:
-			if cutils.Validate("Voulez vous quitter ?",SOURCE,enterIsYes=True): #TEXT
+			if cutils.Validate("Voulez vous quitter ?",app.name,enterIsYes=True): #TEXT
 				app.Server.exit(0)
 
 if __name__ == "__main__":

@@ -25,6 +25,14 @@ Uuid = str
 
 
 def genUUID(existing: set):
+	"""_summary_
+
+	Args:
+		existing (set): _description_
+
+	Returns:
+		_type_: _description_
+	"""
 	new_uuid = uuid.uuid4().hex
 	while new_uuid in existing:
 		new_uuid = uuid.uuid4().hex
