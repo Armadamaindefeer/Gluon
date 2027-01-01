@@ -2,6 +2,7 @@ import numbers
 
 from library.datafield.type import *
 
+
 def validate(schema:dict) -> bool:
 	if not "type" in schema:
 		return False

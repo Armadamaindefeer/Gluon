@@ -1,6 +1,7 @@
-from library.model.type import Model
+from library.model.loader.factory import makeModelDict, makeModels, resolveModel
 from library.model.loader.validator import findModel, validateModels
-from library.model.loader.factory import makeModelDict, resolveModel, makeModels
+from library.model.type import Model
+
 
 def constructModels(model_dir_path:str) -> dict[str,Model]:
 	model_path = findModel(model_dir_path)

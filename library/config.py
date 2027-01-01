@@ -1,8 +1,8 @@
-import os
 import json
+import os
 
-from library.datafield.datafield import default_dict, validate_value, default_schema
 from library.common import jsonErrorSystem
+from library.datafield.datafield import default_dict, default_schema, validate_value
 
 config_scheme = {
 	"Username" : {"type" : "string","allowNone": True,"default" : None},
@@ -20,12 +20,12 @@ def default_and_save(path):
 	return out
 
 def loadConfig(path:str) -> dict:
-	config = dict()
+	config = {}
 
 	if not os.path.exists(path):
 		config = default_and_save(path)
 
-	if not (os.path.splitext(path)[1] == ".json"):
+	if os.path.splitext(path)[1] != ".json":
 		config = default_and_save(path)
 	with open(path,"rt") as f:
 		try:
@@ -40,9 +40,9 @@ def loadConfig(path:str) -> dict:
 		if not validate_value(value,config_scheme[key]):
 			config[key] = default_schema(config_scheme[key])
 
-	for key in config_scheme:
+	for key,value in config_scheme.items():
 		if key not in config:
-			config[key] = default_schema(config_scheme[key])
+			config[key] = default_schema(value)
 
 	save(config,path)
 	return config

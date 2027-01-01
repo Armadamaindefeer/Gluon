@@ -1,20 +1,20 @@
-from library.server.server import Server
-from library.object.universe import Universe
-from library.server.default import PATH_DATABASE, PATH_CONFIG
-from library.object.factory import make_dict as ObjectToDict
-from library.model.factory import ModelToDict
-from library.object.validator import validate as PropertyValidator
-from library.model.type import FilledModel
-
-from flask import Flask
-from flask import request
-import json
 import base64
+import binascii
 import numbers
+
+from flask import Flask, request
+
+from library.model.factory import ModelToDict
+from library.model.type import FilledModel
+from library.object.factory import make_dict as ObjectToDict
+from library.object.validator import validate as PropertyValidator
+from library.server.default import PATH_CONFIG, PATH_DATABASE
+from library.server.server import DatabaseManager
+from library.version import Version
 
 app = Flask("GluonServer")
 
-server = Server()
+server = DatabaseManager()
 server.start()
 
 @app.route("/")
@@ -43,12 +43,12 @@ def debug_universe():
 
 @app.route("/debug/library")
 def debug_library():
-	out = dict()
+	out = {}
 	for path, model in server.Model_library.items():
-		out[path] = ModelToDict(model)
+		out[path] = ModelToDict(model).copy()
 		out[path]["base64"] = base64.urlsafe_b64encode(path.encode("ascii")).decode("ascii")
 		
-	return {path:ModelToDict(model) for path, model in server.Model_library.items()}
+	return out
 
 @app.route("/object", methods=["POST"])
 def object_new():
@@ -69,12 +69,12 @@ def object_new():
 		return {"msg" : f"Count must be superior to zero (got {result["count"]})"}
 
 	# Model validation
-	if result["model"] not in server.Model_library.keys():
+	if result["model"] not in server.Model_library:
 		return {"msg" : f"Unknown model '{result["model"]}'"},400
 
 	model_object = server.Model_library[result["model"]]
 	if (res_code := PropertyValidator(result["properties"],model_object)) != 0:
-		return {"msg" :  f"Invalid or illformed properties"},400
+		return {"msg" :  "Invalid or illformed properties" , "res_code" : res_code},400
 
 	filled = FilledModel()
 	filled.properties = result["properties"]
@@ -90,7 +90,7 @@ def object_by_id(id):
 	if request.method == "GET":
 		return ObjectToDict(server.Database.objects[id])[1]
 	elif request.method == "DELETE":
-		deleteChildren =  True if request.args.get("deleteChildren") else False
+		deleteChildren =  bool(request.args.get("deleteChildren"))
 		res_code = server.Database.destroy(id,deleteChildren)			
 		return {"error":res_code},200
 	else:
@@ -105,5 +105,5 @@ def model_by_id(id_base64):
 			return ModelToDict(value)
 		else:
 			return {},404
-	except:
-		return {},400
+	except binascii.Error as e:
+		return {"msg" : e.args},400

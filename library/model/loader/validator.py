@@ -1,8 +1,10 @@
 import json
 import os
+
 from library.common import ERROR
-from library.model.loader.type import *
 from library.datafield.datafield import validate_schema
+from library.model.loader.type import *
+
 
 def findModel(path:str) -> set[tuple[str,str]]:
 	maybe = set()
@@ -30,7 +32,7 @@ def validateProperties(jsonData:dict) -> int:
 		return 0
 	if type(jsonData[KEY_PROPERTY]) != dict:
 		return ERROR.MALFORMED_PROPERTY
-	for key,datafield in jsonData[KEY_PROPERTY].items():
+	for datafield in jsonData[KEY_PROPERTY].values():
 		if type(datafield) != dict:
 			return ERROR.MALFORMED_PROPERTY
 		if not validate_schema(datafield):
@@ -93,7 +95,7 @@ def validateModel(filepath) -> tuple[int,dict]:
 def validateModels(root_path:str,models:set[tuple[str,str]])-> list[tuple[dict,str,str]]:
 	validated = []
 	for dirpath,name in models:
-		model_path = "/".join((root_path,dirpath,name)) + FILE_EXT_MODEL
+		model_path = f"{root_path}/{dirpath}/{name}" + FILE_EXT_MODEL
 		result,data = validateModel(model_path)
 		if result != 0:
 			continue

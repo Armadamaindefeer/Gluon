@@ -12,7 +12,7 @@ class FilledModel:
 	def __init__(self) -> None:
 		self.model:Model = Model()
 		self.count:float = 0
-		self.properties:dict = dict()
+		self.properties:dict = {}
 
 class Universe(Model):
 	def __init__(self) -> None:

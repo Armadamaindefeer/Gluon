@@ -1,8 +1,7 @@
 import library.cmdUtils.cmdUtils as cutils
-from library.common import SOURCE
-import sys
 from library.cli.app import App
-from library.server.server import Server
+from library.common import SOURCE
+
 
 def main() -> None:	
 	#cutils.toggleInternalDebug()

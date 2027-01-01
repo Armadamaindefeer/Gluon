@@ -1,5 +1,5 @@
-from library.common import Source, error, info
 import library.cmdUtils.cmdUtils as cutils
+from library.common import Source, error
 from library.datafield.datafield import default_schema
 
 

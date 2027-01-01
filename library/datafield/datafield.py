@@ -1,5 +1,9 @@
 import typing
+
 from library.datafield.type import *
+from library.version import Version
+
+version = Version("Datafield",0)
 
 def validate_schema(schema:dict) -> bool:
 	if not "type" in schema:
@@ -41,20 +45,17 @@ def validate_schema(schema:dict) -> bool:
 		if not "value" in constraint:
 			return False
 
-		if constraint["type"] in CONSTRAINT_BINARY:
-			if type(constraint["value"]) not in (int,float):
-				return False
+		if constraint["type"] in CONSTRAINT_BINARY and type(constraint["value"]) not in (int,float):
+			return False
 		if constraint["type"] in CONSTRAINT_RANGE | CONSTRAINT_SET:
 			if type(constraint["value"]) != list:
 				return False
 			if constraint["type"] == "range" and len(constraint["value"]) != 2:
 				return False
 			for element in constraint["value"]:
-				if constraint["type"] == "range":
-					if type(element) not in (int,float):
-						return False
-				if constraint["type"] == "set":
-					if type(element) != schema_type:
+				if constraint["type"] == "range" and type(element) not in (int,float):
+					return False
+				if constraint["type"] == "set" and type(element) != schema_type:
 						return False
 
 	allowNone = False
@@ -79,10 +80,7 @@ def validate_value(value,schema:dict) -> bool:
 		allowNone = schema["allowNone"]
 
 	if type(value) == None:
-		if not allowNone:
-			return False
-		else:
-			return True
+		return allowNone
 	
 	if type(value) != schema_type:
 		return False
@@ -102,9 +100,8 @@ def default_schema(schema:dict):
 	if "default" in schema:
 		return schema["default"]
 	
-	if "allowNone" in schema:
-		if schema["allowNone"]:
-			return None
+	if schema.get("allowNone"):
+		return None
 
 	if "selectValue" in schema:
 		return schema["selectValue"][0]

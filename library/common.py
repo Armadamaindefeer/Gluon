@@ -15,10 +15,10 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import enum
 import typing
 import uuid
-import json
-import enum
+import warnings
 
 Uuid = str
 
@@ -28,6 +28,7 @@ def genUUID(existing:set):
 		new_uuid = uuid.uuid4().hex
 	return new_uuid	
 
+@warnings.deprecated("Propably unused (replaced with the class Number)")
 def isInteger(value:int|float) -> bool:
 	if type(value) == int:
 		return True
@@ -137,34 +138,7 @@ def legalInfo():
 #
 ########################################################################################
 
-def printJson(object):
-	print(json.dumps(object,ensure_ascii=False,indent="\t"))
-
-def jsonMsg(msg,path) -> str:
-	return f'In ({path})\t: {msg}'
-
-@Source("JSON_READER")
-def jsonInfo(msg,path):
-	info(jsonMsg(msg,path))
-
-@Source("JSON_READER")
-def jsonWarn(msg,path):
-	warn(jsonMsg(msg,path))
-
-@Source("JSON_READER")
-def jsonError(msg,path):
-	error(jsonMsg(msg,path))
-
-@Source("JSON_READER")
-def jsonFatal(msg,path):
-	fatal(jsonMsg(msg,path))
-
-def jsonWrongType(expected,got,path):
-	jsonError(f"expected type : {expected}, got {got}",path)
-
-def jsonUseDefault(defaultValue,path):
-	jsonInfo(f"Correcting to default value ({defaultValue})",path)
-
+@warnings.deprecated("Will be removed")
 @Source("JSON_DECODER")
 def jsonErrorSystem(errorMsg,path):
 	error(f"in ({path}) at [{errorMsg.lineno},{errorMsg.colno}] : {errorMsg.msg}")

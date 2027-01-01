@@ -1,6 +1,8 @@
-from library.model.type import FilledModel, Model, Faulty
-from library.object.type import Generic, Storage, Uuid
 from copy import copy, deepcopy
+
+from library.model.type import Faulty, FilledModel
+from library.object.type import Generic, Storage, Uuid
+
 
 def make_object(model:FilledModel) -> Generic:
 	__new = None

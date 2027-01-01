@@ -1,8 +1,9 @@
 import math
-from library.model.type import Model
-from library.common import Uuid, ERROR
 from copy import copy, deepcopy
 from typing import Self
+
+from library.common import ERROR, Uuid
+from library.model.type import Model
 
 unitSystem = str
 UUID_ROOT = "0"
@@ -13,7 +14,7 @@ class Generic:
 		self.uuid:Uuid = Uuid()
 		self.type:str = Generic.type
 		self.parent:Uuid = UUID_ROOT
-		self.properties:dict = dict()
+		self.properties:dict = {}
 		self.count:float = 0
 		self.model:Model = Model()
 

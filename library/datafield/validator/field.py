@@ -8,10 +8,7 @@ def validate(value, schema:dict) -> bool:
 	allowNone = schema.get("allowNone",True)
 
 	if value == None:
-		if not allowNone:
-			return False
-		else:
-			return True
+		return allowNone
 	elif type(value) != python_type:
 		return False
 

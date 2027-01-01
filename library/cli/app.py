@@ -1,9 +1,9 @@
 import sys
 
 from library.server.default import PATH_CONFIG, PATH_DATABASE
-from library.server.server import Server
+from library.server.server import DatabaseManager
 from library.cmdUtils.command import Register, Shell, globalCommands, Command,CommandDir
-from library.common import ERROR, debug,info, warn, error, fatal
+from library.common import ERROR, info, warn, error
 from library.common import setLoggerInfo, setLoggerError, setLoggerWarn, setLoggerFatal, setLoggerDebug 
 from library.common import legalInfo, SOURCE, getSource
 from library.object.type import UUID_ROOT, Storage, Uuid
@@ -13,7 +13,6 @@ from library.cli.display import print_properties, print_short, text_short
 from library.config import config_scheme , save as saveConfig
 from enum import IntEnum, auto
 from library.version import Version
-
 import library.cmdUtils.cmdUtils as cutils
 
 class App:
@@ -21,7 +20,7 @@ class App:
 
 	def __init__(self)-> None:
 		self.CmdHandler = cutils.CmdHandler(SOURCE)
-		self.Server = Server()
+		self.Server = DatabaseManager()
 
 		self.selected_list:list[Uuid] = []
 		self.selected_key:set[Uuid] = set()
@@ -36,7 +35,7 @@ class App:
 		setLoggerFatal(lambda text: cutils.fatal(text,getSource()))
 		setLoggerDebug(lambda text: cutils.debug(text,getSource()))
 
-		info(f"Initializing Gluon-v{self.Server.version_server.version}") #TEXT
+		info(f"Initializing Gluon-v{self.Server.version.version}") #TEXT
 		warn("Experimental version, proceed with caution") #TEXT
 
 		Register(
@@ -207,16 +206,16 @@ class App:
 				return
 
 	def reload_database(self):
-		info(f"Reloading database")
+		info("Reloading database")
 		self.Server.loadDatabase(PATH_DATABASE)
 		info(f"Loaded {len(self.Server.Database.objects)} object(s)")
 
 	def reload_config(self):
-		info(f"Reloading config")
+		info("Reloading config")
 		self.Server.loadConfig(PATH_CONFIG) 
 		
 	def reload_model(self):
-		info(f"Reloading model library")
+		info("Reloading model library")
 		self.Server.loadModels(self.Server.Config["ModelLibraryPath"])
 		info(f"Loaded {len(self.Server.Model_library)} model(s)")
 
@@ -312,7 +311,7 @@ class App:
 
 	def show_uuid(self,uuid:Uuid):
 		object_ = self.Server.Database.objects[uuid]
-		print("")
+		print()
 		print_short(object_)
 		print_properties(object_)
 		self.show_storage(uuid)
@@ -427,7 +426,7 @@ class App:
 		target_ = self.Server.Database.objects[target]
 
 		if not isinstance(target_,Storage):
-			error(f"Target index isn't a storage")
+			error("Target index isn't a storage")
 			return
 
 		info(f"Moved to {text_short(target_)}")
@@ -503,7 +502,6 @@ class App:
 		res = self.Server.saveDatabase(savePath)
 		if res != 0:
 			error(f"error code : {res}")
-		return
 
 	def cmd_version(self,shell:Shell):
 		info("Version:")

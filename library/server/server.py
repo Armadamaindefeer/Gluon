@@ -1,25 +1,26 @@
-from library.object.universe import Universe
+import json
+import os
+import sys
+
 import library.model.type as model_type
-from library.common import info, error, warn, debug, fatal, ERROR
-from library.config import loadConfig, save as saveConfig
+import library.object.type as object_type
+from library.common import ERROR, error, fatal
+from library.config import loadConfig
+from library.config import save as saveConfig
 from library.model.loader.loader import constructModels
 from library.object.factory import make_dict
-import library.object.type as object_type
+from library.object.universe import Universe
 from library.server.default import PATH_CONFIG, PATH_DATABASE
 from library.version import Version
 
-import sys
-import json
-import os
 
-class Server:
-	version_server = Version("GluonServer",0)
-	version_database_loader = Version("database_loader",1)
+class DatabaseManager:
+	version = Version("GluonManager",1)
 
 	def __init__(self) -> None:
 		self.Database:Universe = Universe()
-		self.Config = dict()	
-		self.Model_library:dict[str,model_type.Model] = dict()
+		self.Config = {}	
+		self.Model_library:dict[str,model_type.Model] = {}
 		self.Initialized = False
 	
 	def loadConfig(self,path:str) -> int:
@@ -42,7 +43,7 @@ class Server:
 			data = json.load(f)
 		if "version" not in data:
 			return ERROR.UNKNOWN_VERSION
-		if data["version"] != Server.version_database_loader.version:
+		if data["version"] != DatabaseManager.version.version:
 			return ERROR.UNKNOWN_VERSION
 		if "data" not in data:
 			return ERROR.MALFORMED_DATABASE
@@ -112,13 +113,14 @@ class Server:
 
 		if(res := self.loadModels(Model_library_path)) != 0:
 			fatal(f"Could not load model library (code : {res})")
-			self.exit(res)
+			self.exit(res,clean=False)
 			
 		if(res := self.loadDatabase(PATH_DATABASE)) != 0:
-			fatal(f"Could not load model library")
-			self.exit(res)
+			fatal(f"Could not load database (code : {res})")
+			self.exit(res,clean=False)
 
-	def exit(self,error_code):
-		self.saveDatabase(PATH_DATABASE)
-		saveConfig(self.Config,PATH_CONFIG)
+	def exit(self,error_code,clean=True):
+		if clean:
+			self.saveDatabase(PATH_DATABASE)
+			saveConfig(self.Config,PATH_CONFIG)
 		sys.exit(error_code)

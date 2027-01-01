@@ -1,6 +1,8 @@
-from library.object import type as object_type, factory as object_factory
+from library.common import ERROR, Uuid, genUUID
 from library.model import type as model_type
-from library.common import genUUID, Uuid, ERROR
+from library.object import factory as object_factory
+from library.object import type as object_type
+
 
 class Universe(object_type.Storage):
 	type="Universe"

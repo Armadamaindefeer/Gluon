@@ -1,9 +1,11 @@
-from numbers import Number
 import operator
-from typing import Callable, Any
+from collections.abc import Callable
+from numbers import Number
+from typing import Any, ClassVar
+
 
 class Version:
-	modules:dict[str,int] = dict()
+	modules:ClassVar[dict[str,int]] = {}
 	
 	def __init__(self,module_name:str,version:int,brief:str="") -> None:
 		self.name = module_name

@@ -28,7 +28,7 @@ DATAFIELD_KEY_TYPE = {
 	"selectValue" : list,
 	"constraint" : dict
 }
-CONSTRAINT_UNARY = dict()
+CONSTRAINT_UNARY = {}
 
 CONSTRAINT_BINARY = {
 	"<" : lambda value,test : value < test,

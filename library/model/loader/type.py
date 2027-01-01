@@ -8,5 +8,5 @@ KEY_VERSI0N = "version"
 KEY_IS_CATEGORY = "isCategory"
 KEY_DIRPATH = "dirpath"
 KEY_FILENAME = "filename"
-VERSION = Version("model_loader",0)
+VERSION = Version("Model",0)
 FILE_EXT_MODEL = ".json"

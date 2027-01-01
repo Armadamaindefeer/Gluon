@@ -1,7 +1,7 @@
 import copy
 
-from library.model.type import Model
 from library.model.loader.type import *
+from library.model.type import Model
 
 
 def makeModelDict(models:list[tuple[dict,str,str]]) -> dict[str,dict]:
@@ -50,14 +50,14 @@ def update(modelA:dict,modelB:dict):
 	else:
 		modelA[KEY_PARENT] = modelA[KEY_PARENT] + modelB[KEY_PARENT]
 
-	if KEY_TYPE in modelA:
-		pass
-	elif KEY_TYPE not in modelB:
+	if KEY_TYPE in modelA or KEY_TYPE not in modelB:
 		pass
 	else:
 		modelA[KEY_TYPE] = copy.copy(modelB[KEY_TYPE])
 
-def resolveParent(model:str,model_database:dict[str,dict],already_parsed:set[str]=set()) -> dict:
+def resolveParent(model:str,model_database:dict[str,dict],already_parsed:set[str] | None=None) -> dict:
+	if already_parsed is None:
+		already_parsed = set()
 	already_parsed.add(model)
 	model_object = model_database[model]
 
@@ -93,12 +93,12 @@ def getCategory(model_dict:dict) -> set[str]:
 	return category_list
 
 def resolveCategory(category_list:set, model_dict:dict):
-	for model_name in model_dict:
+	for model_name,model in model_dict.items():
 		for category_name in category_list:
 			if category_name == model_name:
 				continue
 			if model_name.startswith(category_name):
-				update(model_dict[model_name],model_dict[category_name])
+				update(model,model_dict[category_name])
 
 def resolveModel(model_dict):
 	model_dict = resolveAlias(model_dict)
