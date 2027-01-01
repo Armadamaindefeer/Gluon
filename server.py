@@ -3,7 +3,8 @@ from library.object.universe import Universe
 from library.server.default import PATH_DATABASE, PATH_CONFIG
 from library.object.factory import make_dict as ObjectToDict
 from library.model.factory import ModelToDict
-
+from library.object.validator import validate as PropertyValidator
+from library.model.type import FilledModel
 
 from flask import Flask
 from flask import request
@@ -64,7 +65,20 @@ def object_new():
 	if not server.Database.exist(result["parent"]):
 		return {"msg" : f"UUID {result["parent"]} not found"},400
 
-	# server.Database.create()
+	if result["count"] <= 0 :
+		return {"msg" : f"Count must be superior to zero (got {result["count"]})"}
+
+	# Model validation
+	if result["model"] not in server.Model_library.keys():
+		return {"msg" : f"Unknown model '{result["model"]}'"},400
+
+	model_object = server.Model_library[result["model"]]
+	if (res_code := PropertyValidator(result["properties"],model_object)) != 0:
+		return {"msg" :  f"Invalid or illformed properties"},400
+
+	filled = FilledModel()
+	filled.properties = result["properties"]
+	filled.model = model_object
 
 	return '',500
 
