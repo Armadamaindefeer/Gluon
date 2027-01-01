@@ -28,19 +28,21 @@ class DatabaseManager:
 		return 0
 
 	def loadModels(self,path:str) -> int:
+		if not os.path.exists(path):
+			return ERROR.UNEXISTANT_FILE
 		self.Model_library = constructModels(path)
 		return 0
 
 	def loadDatabase(self,path:str) -> int:
 
-		# if not os.path.exists(path):
-		# 	return self.saveDatabase(path)
-		
-		# self.saveDatabase(path)
-
 		data = {}
-		with open(path,"rt",encoding="utf-8") as f:
-			data = json.load(f)
+		try:
+			with open(path,"rt",encoding="utf-8") as f:
+				data = json.load(f)
+		except FileNotFoundError:
+			return ERROR.UNEXISTANT_FILE
+		except json.JSONDecodeError:
+			return ERROR.JSON_DECODER_ERROR
 		if "version" not in data:
 			return ERROR.UNKNOWN_VERSION
 		if data["version"] != DatabaseManager.version.version:
@@ -116,8 +118,18 @@ class DatabaseManager:
 			self.exit(res,clean=False)
 			
 		if(res := self.loadDatabase(PATH_DATABASE)) != 0:
-			fatal(f"Could not load database (code : {res})")
-			self.exit(res,clean=False)
+			if res == ERROR.UNEXISTANT_FILE:
+				error(f"Could not find database at {PATH_DATABASE}, creating it")
+				with open(PATH_DATABASE,"wt") as f:
+					json.dump({
+						"version" : DatabaseManager.version.version,
+						"data" : {}
+					},f)
+				self.loadDatabase(PATH_DATABASE)
+				self.saveDatabase(PATH_DATABASE)
+			else:
+				fatal(f"Could not load database (code : {res})")
+				self.exit(res,clean=False)
 
 	def exit(self,error_code,clean=True):
 		if clean:
