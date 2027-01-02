@@ -10,11 +10,10 @@ Add your content using ``reStructuredText`` syntax. See the
 `reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
 documentation for details.
 
-.. automodule:: app
-	:members:
+.. autoclass:: library.common.ERROR
+	:member-order: bysource
+	:members: 
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Contents:
-
-
+	:maxdepth: 2
+	:caption: Contents:

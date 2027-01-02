@@ -10,9 +10,8 @@ project = 'Gluon'
 copyright = '2027, Arma Mainfeer'
 author = 'Arma Mainfeer'
 
-import sys
 import os
-from pathlib import Path
+import sys
 
 sys.path.insert(0, os.path.abspath(".."))
 

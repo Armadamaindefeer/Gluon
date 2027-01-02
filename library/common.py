@@ -190,25 +190,25 @@ def jsonErrorSystem(errorMsg, path):
 
 
 class ERROR(enum.IntEnum):
-	MODIFIYING_UNIVERSE = enum.auto()
-	CREATING_UNIVERSE = enum.auto()
-	HAS_PARENT = enum.auto()
-	ALREADY_STORED = enum.auto()
-	NOT_STORED = enum.auto()
-	NOT_A_STORAGE = enum.auto()
-	NOT_EMPTY = enum.auto()
-	STACKED_STORAGE = enum.auto()
-	SAME_OBJECT = enum.auto()
-	UNEXPECTED = enum.auto()
-	DOES_NOT_EXIST = enum.auto()
-	JSON_DECODER_ERROR = enum.auto()
-	VERSION_OUTDATED = enum.auto()
-	UNKNOWN_VERSION = enum.auto()
-	MALFORMED_PARENT = enum.auto()
-	MALFORMED_TYPE = enum.auto()
-	MALFORMED_PROPERTY = enum.auto()
-	MALFORMED_ALIAS = enum.auto()
-	MALFORMED_ISCATEGORY = enum.auto()
-	MALFORMED_DATABASE = enum.auto()
-	UNEXISTANT_FILE = enum.auto()
-	OVERCONSUMPTION = enum.auto()
+	MODIFIYING_UNIVERSE = enum.auto() #: Attempted to edit an Universe container
+	CREATING_UNIVERSE = enum.auto() #: Attempted to create an Universe in a pre-configured database
+	HAS_PARENT = enum.auto() #: Is being moved whitout notice to the parent node
+	ALREADY_STORED = enum.auto() #: Is already present in the target node
+	NOT_STORED = enum.auto() #: Is absent from the target node
+	NOT_A_STORAGE = enum.auto() #: Attempt to store inside a node which isn't a Storage
+	NOT_EMPTY = enum.auto() #: Attempted to stack a non empty Storage
+	STACKED_STORAGE = enum.auto() #: Somehow stacked a storage
+	SAME_OBJECT = enum.auto() #: Attempt to store an object inside of itself
+	UNEXPECTED = enum.auto() #: Unexpected error
+	DOES_NOT_EXIST = enum.auto() #: Target node doesn't exist
+	JSON_DECODER_ERROR = enum.auto() #: Something wrong happend while reading a json file
+	VERSION_OUTDATED = enum.auto() #: File format outdated version
+	UNKNOWN_VERSION = enum.auto() #: Version number in a file is absent of cannot be read
+	MALFORMED_PARENT = enum.auto() #: Model or Object parent property is malformed
+	MALFORMED_TYPE = enum.auto() #:Model or Object type property is malformed
+	MALFORMED_PROPERTY = enum.auto() #: Model or Object properties property is malformed
+	MALFORMED_ALIAS = enum.auto() #: Model category property is malformed
+	MALFORMED_ISCATEGORY = enum.auto() #: Model category property is malformed
+	MALFORMED_DATABASE = enum.auto() #: Database is unreadable
+	UNEXISTANT_FILE = enum.auto() #: Cannot find file
+	OVERCONSUMPTION = enum.auto() #: Attempted to set an object count below zero
